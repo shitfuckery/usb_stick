@@ -100,7 +100,7 @@ sudo sgdisk --zap-all /dev/sdTARGET
 The following commands create the 4 partitions we need:
 
 ```bash
-sudo sgdisk --new=1:0:+512M /dev/sdTARGET
+sudo sgdisk --new=1:0:+768M /dev/sdTARGET
 ```
 ```bash
 sudo sgdisk --new=2:0:+2M /dev/sdTARGET
@@ -261,7 +261,7 @@ For the disk image we used 'setup' for the username, password, and computer name
 
 
 > [!CAUTION]
-> The screenshot above shows the partitioning screen. It is **very important that you select the Manual Partitioning option** otherwise the installer will write to the hard drive, overwriting whatever is on it, instead of the Target USB .
+> The screenshot above shows the partitioning screen. It is **very important that you select the Manual Partitioning option** otherwise the installer will write to the hard drive, overwriting whatever is on it, instead of the Target USB stick.
 
 
 <img width="100%" alt="A screenshot showing the manual partitioning screen." src="https://github.com/user-attachments/assets/256b33b3-2903-47b3-ad83-3c8e9c1c9ff6" />
@@ -627,10 +627,10 @@ Download Bitwarden and make it available.
 
 The last bit of customisation to finish off the recipe is the installation of the Bitwarden Linux client. While it's great that Bitwarden provide the Linux client in a .deb format, unfortunately it is not in a proper repository so it can not be installed with apt-get.  Additionally the download process requires javascript, so we can not easily script it's download, so it has to be done manually.
 
-Bitwarden's Linux client can be downloaded from [https://bitwarden.com/download/](https://bitwarden.com/download/).  Be sure to download the .deb version and copy it to the setup user's home directory.  At the time of writing the version is Bitwarden-2026.3.1-amd64.deb.  Assuming you downloaded the file to the Downloads directory you can copy it the setup user's home directory with the following command:
+Bitwarden's Linux client can be downloaded from [https://bitwarden.com/download/](https://bitwarden.com/download/).  Be sure to download the .deb version and copy it to the setup user's home directory.  At the time of writing the version is Bitwarden-2026.11.1-amd64.deb.  Assuming you downloaded the file to the Downloads directory you can copy it the setup user's home directory with the following command:
 
 ```bash
-sudo cp ~/Downloads/Bitwarden-2026.3.1-amd64.deb /target/home/setup/
+sudo cp ~/Downloads/Bitwarden-2026.11.1-amd64.deb /target/home/setup/
 ```
 
 As the version number is bound to have changed, be sure to update the BITWARDEN variable near the top of the setup.sh script.
@@ -641,7 +641,7 @@ You are now finished the process of creating your own Linux Mint on an encrypted
 
 ### Create the Disk Image
 
-If you want to save a copy of your work, either as a back up or to distribute to others, you will want to do that before your first boot. The most important thing you will need is somewhere to save the resulting file, which will be about 9GB in size. If you have a linux machine with enough drive space the easiest way to do this is to use it to create the disk image with the commands below. If you do not have a linux machine we suggest using the LMDE install USB stick and a seperate USB stick (this will require having 3 available USB ports, 1 for the LMDI install USB stick, one for your new Linux Mint encrypted USB Stick (AKA the target USB stick), and a third for the USB stick you will be saving the disk image to.
+If you want to save a copy of your work, either as a back up or to distribute to others, you will want to do that before your first boot. The most important thing you will need is somewhere to save the resulting file, which will be about 10GB in size. If you have a linux machine with enough drive space the easiest way to do this is to use it to create the disk image with the commands below. If you do not have a linux machine we suggest using the LMDE install USB stick and a seperate USB stick (this will require having 3 available USB ports, 1 for the LMDE install USB stick, one for your new Linux Mint encrypted USB Stick (AKA the target USB stick), and a third for the USB stick you will be saving the disk image to.
 
 If you are continuing from and have not rebooted or removed either USB stick their drive letters will not have changed. If you have rebooted or removed either drive you will need to go through the same process as before to determine the drive letter for your target USB stick (the one you created with encrypted Linux Mint system on). Additionally, you will have to use the same process to determine the drive letter of the USB stick you will be saving the disk image to. As before it is really important that you get the drive letters correct because you risk writing to the wrong USB stick if you get it wrong.
 
@@ -657,10 +657,10 @@ sudo sgdisk --print /dev/sdTARGET
 
 
 
-Based on the information shown above we know that the last partition ends at sector 18094079 and that each sector is 512 bytes in size. We will need an additional 34 sectors at the end of the disk image to accomodate the backup GPT header and partition table, for a total of 18094113. If you changed the size of your root partition your numbers will be different so make sure you substitute them + 34 in the dd command below. Also be sure to replace SAVE with the appropriate drive letter for the USB stick you are saving the disk image to. If using a third USB stick this would be `/dev/sdSAVE1/usb_drive_disk_image.img`. Note that we are assuming there is only 1 partition on the USB stick you are saving to, if that's not the case replace the 1 in the commands below with the appropriate partition number.
+Based on the information shown above we know that the last partition ends at sector 18618367 and that each sector is 512 bytes in size. We will need an additional 34 sectors at the end of the disk image to accomodate the backup GPT header and partition table, for a total of 18618401. If you changed the size of your root partition your numbers will be different so make sure you substitute them + 34 in the dd command below. Also be sure to replace SAVE with the appropriate drive letter for the USB stick you are saving the disk image to. If using a third USB stick this would be `/dev/sdSAVE1/usb_drive_disk_image.img`. Note that we are assuming there is only 1 partition on the USB stick you are saving to, if that's not the case replace the 1 in the commands below with the appropriate partition number.
 
 ```bash
-sudo dd if=/dev/sdTARGET bs=512 count=18094113 of=/dev/sdSAVE1/usb_drive_disk_image.img status=progress
+sudo dd if=/dev/sdTARGET bs=512 count=18618401 of=/dev/sdSAVE1/usb_drive_disk_image.img status=progress
 ```
 
 We now create copies of the GPT backup header and partition table at the end of the disk image with the following commands:
