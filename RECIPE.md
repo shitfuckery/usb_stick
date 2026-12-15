@@ -74,7 +74,7 @@ This will result in output that will look similar to the following screenshot.
 
 <img width="100%" alt="A screenshot showing sample output of the command ls -l /dev/sd*" src="https://github.com/user-attachments/assets/16b1fa01-ea72-4e8c-883e-3ae78d1f8c96" />
 
-The sameple output shown above shows a single drive (/dev/sda) with two partitions (sda1 and sda2). You may see additional drives in your output, this is normal and not a problem.
+The sample output shown above shows a single drive (/dev/sda) with two partitions (sda1 and sda2). You may see additional drives in your output, this is normal and not a problem.
 
 Now insert the Target USB stick and run the `ls -l /dev/sd*` command again, comparing the output against the earlier output. You will see a new drive listed.
 
@@ -630,7 +630,7 @@ The last bit of customisation to finish off the recipe is the installation of th
 Bitwarden's Linux client can be downloaded from [https://bitwarden.com/download/](https://bitwarden.com/download/).  Be sure to download the .deb version and copy it to the setup user's home directory.  At the time of writing the version is Bitwarden-2026.11.1-amd64.deb.  Assuming you downloaded the file to the Downloads directory you can copy it the setup user's home directory with the following command:
 
 ```bash
-sudo cp ~/Downloads/Bitwarden-2026.11.1-amd64.deb /target/home/setup/
+sudo cp ~/Downloads/bit-Bitwarden-2026.11.1-amd64.deb /target/home/setup/Bitwarden-2026.11.1-amd64.deb
 ```
 
 As the version number is bound to have changed, be sure to update the BITWARDEN variable near the top of the setup.sh script.
@@ -653,7 +653,7 @@ sudo sgdisk --print /dev/sdTARGET
 
 
 
-<img width="100%" alt="Output of the command `sgdisk --print /dev/sdb`" src="https://github.com/user-attachments/assets/ccb67bb0-cf7b-419d-966e-cdd26669bc96" />
+<img width="100%" alt="Output of the command `sgdisk --print /dev/sdb`" src="https://github.com/user-attachments/assets/79118f78-76dd-423e-be90-5dc636591b90" />
 
 
 
