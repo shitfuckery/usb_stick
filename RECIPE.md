@@ -32,14 +32,14 @@
 
 ## The Recipe
 
-This recipe describes the steps used to create a complete Linux Mint system on an encrypted USB stick matching the disk image that can be downloaded from the [README.md](README.md). The intention was to create as small a disk image as possible so that it could be redistributed without people having to download too large a file (yes, it is still very large) and to provide an automated way for the end user to complete the setup process. By following this recipe you will be able to vet the steps taken and create your own disk image with any customisations you require.
+This recipe describes the steps used to create a complete Linux Mint system on an encrypted USB stick matching the disk image that can be downloaded from the [README.md](README.md). The intention was to create as small a disk image as possible so that it could be redistributed without people having to download too large a file (yes, it is still very large) and to provide an automated way for the end user to complete the setup process. By following this recipe you will be able to vet the steps taken and create your own disk image with any customisations you require. The excellent [Standalone Kali Linux 2021.4 Installation on a USB Drive, Fully Encrypted](https://www.kali.org/docs/usb/usb-standalone-encrypted/) was used as a starting point.
 
 ### Requirements 
 
 You will need:
 * A 64bit x86 (Intel or AMD CPU) based computer with two free USB ports
 * A USB stick with the [Linux Mint Debian Edition (LMDE)](https://linuxmint.com/download_lmde.php) installer loaded on it. Use the Linux Mint [Create bootable media](https://linuxmint-installation-guide.readthedocs.io/en/latest/) documentation for information on how to do this.
-* A blank USB stick that is at least 9GB in size. Note that this is the absolute minimum size and is only large enough for creating the disk image. For actual use 16GB should be considered the absolute bare minimum and larger is definitely be better.
+* A blank USB stick that is at least 10GB in size. Note that this is the absolute minimum size and is only large enough for creating the disk image. For actual use 16GB should be considered the bare minimum, larger is definitely better.
 * A working Internet connection will be necessary to install some of the necessary software.
 * A place to save the resulting disk image. This could be a third USB stick, a remote computer, the local hard drive, or somewhere else. 
 
@@ -60,7 +60,7 @@ The Linux Mint installer desktop. Note the circled icon for the terminal in the 
 
 Open a terminal window. To do this either click on the icon circled in the screenshot above or press the Windows button on your keyboard and type 'terminal' followed by Enter. Either will result in a window like the one shown below opening.
 
-<img width="100%" alt="Screenshot shoting an open terminal window" src="https://github.com/user-attachments/assets/6fabdc32-4454-4a5b-ae14-d6671fdeeb4d" />
+<img width="100%" alt="Screenshot showing an open terminal window" src="https://github.com/user-attachments/assets/6fabdc32-4454-4a5b-ae14-d6671fdeeb4d" />
 
 If you are like most computer users you probably don't use a terminal (or command line interface) very often. Resist the urge to be intimidated, you've got this! In most cases you will be able to cut and paste the instructions directly from this document into the terminal and have them work as expected.
 
@@ -199,7 +199,7 @@ The last command above will list the subvolumes and a subvolume ID. Use the subv
 sudo btrfs subvolume set-default 256 .
 ```
 
-Use the following commands to umount the root partition:
+Use the following commands to unmount the root partition:
 
 ```bash
 cd /
@@ -452,7 +452,7 @@ sudo /sbin/shutdown -h now
 
 When the computer has powered off remove the target USB stick and start it back up [as you did before](https://github.com/shitfuckery/usb_stick/blob/fixes/RECIPE.md#boot-the-linux-mint-debian-edition-installer) so that it boots from the LMDE Installer USB Stick.
 
-After your computer has finished booting determine the Target drive [also as you did before](https://github.com/shitfuckery/usb_stick/blob/fixes/RECIPE.md#determine-the-target-usb-drive-letter).
+After your computer has finished booting determine the Target drive [also as you did before](https://github.com/shitfuckery/usb_stick/blob/fixes/RECIPE.md#determine-the-target-usb-drive-letter). When you plug in the Target USB stuck you will be asked to enter a passphrase to decrypt the encrypted partitions, press the cancel button and skip this.
 
 It is **very important** that you correctly determine the Target USB drive letter. It may not be the same as it was before rebooting your computer.
 
@@ -524,7 +524,7 @@ If there are any error messages after running the `mount -a` command it indicate
 Run the following commands to install the necessary grub related tools and create the initial RAM disk.
 
 ```bash
-apt-get update && sudo apt-get -y install grub-common grub-efi-amd64 os-prober systemd-cryptsetup
+apt-get update && apt-get -y install grub-common grub-efi-amd64 os-prober systemd-cryptsetup
 ```
 ```bash
 /usr/sbin/update-initramfs -u -k all
